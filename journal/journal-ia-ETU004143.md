@@ -15,6 +15,7 @@
 | 5 | 14h55 | Claude (Anthropic) | Plan du niveau 2 et code de la saison d'une nuit (R5) | Gardée | (vos modifications, sinon « aucune ») | 15 dates aux bornes avec `php -r`, toutes OK | `<eb9ddb3>` |
 | 6 | 15h15 | Claude | Écrire le prix d'une nuit (week-end, saison, arrondi entier) et le prix des nuits d'un séjour | Gardée | (vos modifications, sinon « aucune ») | 11 essais avec `php -r`, dont les cas d'arrondi et les sous-totaux de l'énoncé | `<184667b >` |
 | 7 | 15h30 | Claude| Écrire le séjour minimal de R7 (Noël 5 nuits, haute saison 3 nuits, sinon 1) | Gardée | (vos modifications, sinon « aucune ») | 13 essais avec `php -r`, dont les trois cas de l'énoncé et le cas 22 → 28 décembre | `<3594980>` |
+| 8 | 15h45 | Claude (Anthropic) | Brancher le contrôle du séjour minimal dans la route `POST /devis` | Gardée | (vos modifications, sinon « aucune ») | 7 essais `curl` + essai dans le navigateur, et rejeu des essais du niveau 1 | `<aab9ef7>` |
 ## Bilan personnel
 
 1. L'IA a proposé `<=` pour le chevauchement. Je l'ai repéré avec le tableau fait à la main avant de coder : le cas « 10 → 14 et 14 → 16 » devait donner « pas de chevauchement ».
