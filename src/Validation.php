@@ -98,4 +98,15 @@ final class Validation
             self::capacite($adultes, $enfants, $capaciteBungalow)
         );
     }
+  
+    public static function sejourMinimal(string $arrivee, string $depart): array
+    {
+        $exige = Tarif::sejourMinimal($arrivee, $depart);
+        $nuits = Dates::ecartJours($arrivee, $depart);
+
+        if ($nuits < $exige) {
+            return ["Séjour minimal : $exige nuits exigées ($nuits demandées)."];
+        }
+        return [];
+    }
 }

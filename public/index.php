@@ -74,6 +74,9 @@ Flight::route('POST /devis', function () {
             (int) $capacite,
             $jour
         );
+        if ($erreurs === []) {
+            $erreurs = Validation::sejourMinimal($saisie['arrivee'], $saisie['depart']);
+        }
         // La Personne B ajoutera ici le contrôle de disponibilité (R2).
     }
 
@@ -83,6 +86,7 @@ Flight::route('POST /devis', function () {
         'message' => $erreurs === [] ? ['type' => 'ok', 'texte' => 'Demande acceptable.'] : null,
     ]);
 });
+
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
