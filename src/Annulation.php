@@ -46,4 +46,43 @@ final class Annulation
             'reste_du' => max(0, $penalite - $verse),
         ];
     }
+        /**
+     * Annule une réservation (suppression logique : la ligne reste, son statut devient ANNULEE).
+     * Retourne ['erreurs' => [textes]] en cas de refus, sinon ['erreurs' => [], 'calcul' => [...], 'reservation' => [...]].
+     * La date d'annulation est un paramètre.
+     */
+    public static function annuler(\PDO $db, int $id, string $dateAnnulation): array
+    {
+        if (Dates::lire($dateAnnulation) === null) {
+            return ['erreurs' => ["La date d'annulation (date du jour de simulation) n'est pas valide."]];
+        }
+
+        $st = $db->prepare('SELECT * FROM reservation WHERE id = ?');
+        $st->execute([$id]);
+        $reservation = $st->fetch(\PDO::FETCH_ASSOC);
+
+        if ($reservation === false) {
+            return ['erreurs' => ['Réservation inconnue.']];
+        }
+        if ($reservation['statut'] === 'ANNULEE') {
+            return ['erreurs' => ['Cette réservation est déjà annulée.']];
+        }
+        if ($dateAnnulation >= $reservation['depart']) {
+            return ['erreurs' => ["Séjour terminé : l'annulation doit avoir lieu avant la date de départ."]];
+        }
+
+        $calcul = self::calculer((int) $reservation['net'], (int) $reservation['verse'], $dateAnnulation, $reservation['arrivee']);
+
+        // Le « AND statut = CONFIRMEE » empêche une double annulation simultanée.
+        $maj = $db->prepare(
+            "UPDATE reservation SET statut = 'ANNULEE', penalite = ?, remboursement = ?, annulee_le = ?
+             WHERE id = ? AND statut = 'CONFIRMEE'"
+        );
+        $maj->execute([$calcul['penalite'], $calcul['remboursement'], $dateAnnulation, $id]);
+
+        if ($maj->rowCount() !== 1) {
+            return ['erreurs' => ['Cette réservation est déjà annulée.']];
+        }
+        return ['erreurs' => [], 'calcul' => $calcul, 'reservation' => $reservation];
+    }
 }
