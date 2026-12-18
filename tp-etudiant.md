@@ -173,6 +173,8 @@ Avant de coder, complétez ce tableau à la main :
 
 **Question 1.** Quelle condition unique, avec deux comparaisons, couvre les quatre cas ? Un dessin de deux segments sur une droite aide beaucoup.
 
+**Réponse :** deux périodes se chevauchent si `arrivee1 < depart2 && depart1 > arrivee2`. Les comparaisons sont strictes : un départ et une arrivée le même jour ne partagent aucune nuit.
+
 ## Jeux d'essai
 
 Réglez la « date du jour (simulation) » sur **2026-12-18**.
@@ -196,6 +198,8 @@ Réglez la « date du jour (simulation) » sur **2026-12-18**.
 | Vanille | 8 → 10 mars 2027 | 2 / 0 | Accepté (arrivée le jour de la réouverture) |
 
 **Question 2 (à noter dans `NOTES.md`).** Pourquoi la disponibilité doit-elle accepter une arrivée le jour d'un départ ? Donnez un exemple de la vie réelle.
+
+**Réponse :** le jour du départ n'est pas une nuit occupée. Par exemple, un client quitte le bungalow le matin et l'équipe le nettoie avant l'arrivée du client suivant le même jour. Leurs séjours n'ont aucune nuit en commun.
 
 ---
 
@@ -239,7 +243,11 @@ Date du jour simulée : **2026-12-18**, sauf indication. Les clients inconnus (a
 
 **Question 3.** Dans l'exemple C, la remise de fidélité est écartée. Dans l'exemple E, elle n'existe pas du tout. Expliquez la différence entre « non cumulable » (R10) et « non applicable » (R9).
 
+**Réponse :** dans C, la remise de fidélité est applicable, mais R10 retient uniquement la remise la plus forte : 10 % pour la longue durée, plutôt que 8 % de fidélité, sans les additionner. Dans E, la remise de fidélité n'est pas applicable, car le séjour comporte une nuit de haute saison (R9).
+
 **Question 4.** Dans l'exemple F, la taxe est de 28 000 Ar pour 14 nuits. Pourquoi ?
+
+**Réponse :** la taxe est de 2 000 Ar par adulte et par nuit, pour les sept premières nuits seulement. Avec deux adultes, cela donne `2 000 × 2 × 7 = 28 000 Ar`; les nuits restantes ne sont pas taxées.
 
 ---
 
@@ -281,9 +289,15 @@ Autres essais :
 
 **Question 5.** Une arrivée le 14 juillet 2027 (saison moyenne) et une arrivée le 15 juillet 2027 (haute saison), annulées 13 jours avant, ont des pénalités différentes (30 % et 70 %). Pourquoi ?
 
+**Réponse :** le palier dépend de la saison de la nuit d'arrivée. Le 14 juillet est hors haute saison : 13 jours avant, la pénalité est de 30 %. Pour une arrivée le 15 juillet, les seuils sont doublés; 13 jours avant correspond au palier de 4 à 13 jours, soit 70 %.
+
 **Question 6.** Pourquoi supprimer la ligne (`DELETE`) serait une erreur pour la gérante ? Citez deux informations perdues.
 
+**Réponse :** la suppression ferait perdre l'historique de la réservation. La gérante perdrait notamment son statut et sa date d'annulation, ainsi que les montants de pénalité et de remboursement. Il faut garder la ligne et la passer au statut `ANNULEE`.
+
 **Question 7.** Entre « vérifier la disponibilité » et « insérer », deux clients peuvent se croiser. Dessinez la séquence d'événements qui produit une double réservation, puis expliquez en quoi `BEGIN IMMEDIATE` l'empêche.
+
+**Réponse :** sans verrou, A vérifie et voit le bungalow libre; B vérifie avant l'insertion de A et le voit aussi libre; A insère, puis B insère à son tour : il y a un doublon. Avec `BEGIN IMMEDIATE`, A prend le verrou d'écriture avant la vérification. B ne peut pas vérifier simultanément : SQLite le fait attendre ou renvoie une erreur « base occupée ». Si B reprend après le commit de A, il voit la réservation et doit la refuser.
 
 ---
 
