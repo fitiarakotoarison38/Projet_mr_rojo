@@ -29,4 +29,33 @@ final class Tarif
         }
         return 100;
     }
+    
+    public static function prixNuit(int $prixBase, string $nuit): int
+    {
+        $jourSemaine = (int) Dates::lire($nuit)->format('N'); // 1 = lundi ... 5 = vendredi, 6 = samedi
+        $weekEnd = ($jourSemaine === 5 || $jourSemaine === 6) ? 120 : 100;
+
+        return intdiv($prixBase * self::saison($nuit) * $weekEnd + 5000, 10000);
+    }
+
+    /** Prix de chaque nuit du séjour : liste de paires [nuit, prix] (format attendu par la page). */
+    public static function prixDesNuits(int $prixBase, string $arrivee, string $depart): array
+    {
+        $detail = [];
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $detail[] = [$nuit, self::prixNuit($prixBase, $nuit)];
+        }
+        return $detail;
+    }
+
+    /** Vrai si au moins une nuit du séjour est de haute saison (utile pour R7 et pour R9 de la Personne B). */
+    public static function contientHauteSaison(string $arrivee, string $depart): bool
+    {
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if (self::saison($nuit) === 150) {
+                return true;
+            }
+        }
+        return false;
+    }   
 }
