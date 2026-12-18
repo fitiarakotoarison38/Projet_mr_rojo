@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAKOTOARISON Mino Fita Sylvanoh
+**Numéro étudiant :** ETU004059
+**Binôme avec :** RAZAFINDRAKOTO Aristide (ETU004143)
 
 ## Mode d'emploi
 
