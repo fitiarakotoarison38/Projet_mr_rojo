@@ -1,0 +1,31 @@
+# Journal de bord individuel (exemple rempli)
+
+**Nom et prénom :** RAZAFINDRAKOTO Aristide
+**Numéro étudiant :** ETU004143
+**Binôme avec :** RAKOTOARISON Mino Fitia Sylvanoh (ETU004059)
+
+## Journal
+
+| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
+|---|---|---|---|---|---|---|
+| 1 | 18/12 13h40 | 1 | Validation des dates (R1) | `d137c3b` | 30 février, `2027-2-5`, départ = arrivée, arrivée dans le passé : refus ; arrivée le jour même et séjour normal : accepté | Seule la date invalide s'affiche ; les autres refus de R1 restent cumulables |
+
+| 2 | 18/12 11h40 | 1 | Contrôle de capacité et d'adulte (R3, R4) | `c05a7b1` | Vanille 2 / 5 enfants : refus | Arrondi supérieur oublié au premier essai |
+| 3 | 18/12 12h05 | 1 | Route `POST /devis`, affichage des refus | `2a6b9c0` | 15 essais du niveau 1 | Tous réussis sauf la date invalide, testée avec `curl` |
+| 4 | 18/12 12h20 | 2 | Saison de chaque nuit (R5) | `e90d41b` | 1er mai, 14 juillet, 15 décembre | Haute saison de fin d'année : `ou`, pas `et` |
+| 5 | 18/12 12h50 | 2 | Prix d'une nuit, week-end, arrondi entier (R6) | `18f7a5d` | Vanille vendredi 5 février : 216 000 | Calcul en entiers, plus de `float` |
+
+## Relectures croisées
+
+| Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
+|---|---|---|---|
+| 1 | `b73c0d8` | La requête compte deux fois les fermetures qui touchent une réservation | `7d8e3f4` |
+| 2 | `3b5a8f1` | Le pourcentage de fidélité est écrit en dur à deux endroits | `f6e07c3` |
+
+## Étiquettes de fin de niveau posées par moi
+
+| Niveau | Étiquette Git | Hash |
+|---|---|---|
+| 1 | `niveau-1` | `2a6b9c0` |
+| 2 | | |
+| 3 | | |
