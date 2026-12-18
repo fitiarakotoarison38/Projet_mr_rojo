@@ -19,13 +19,26 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
+| R7 | Séjour du 23 au 24 décembre : le départ le 24 n'est pas une nuit | La nuit du 24 n'est pas comptée : minimum 3 nuits (haute saison), pas 5 | Essais `php -r` : 23 → 24 décembre donne 3, 24 → 25 décembre donne 5 |
 | 1 | | | | |
 
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 |---|---|---|
-| | | |
+## Table de décision de l'annulation (R13, R14)
+
+Jours = date d'annulation → date d'arrivée. Saison = celle de la **nuit d'arrivée** uniquement.
+
+| Palier | Jours avant l'arrivée (arrivée hors haute saison) | Jours avant l'arrivée (arrivée en haute saison, ×2) | Pénalité (% du net) | Cas de test (limites) |
+|---|---|---|---|---|
+| 1 | 14 ou plus | 28 ou plus | 0 % | 14 jours ; 28 jours |
+| 2 | 7 à 13 | 14 à 27 | 30 % | 13 et 7 jours ; 27 et 14 jours |
+| 3 | 2 à 6 | 4 à 13 | 70 % | 6 et 2 jours ; 13 et 4 jours |
+| 4 | 0 ou 1, ou arrivée dépassée | 0 à 3, ou arrivée dépassée | 100 % | 1 et 0 jour ; 3 et 0 jour |
+
+Pénalité = net × pourcentage / 100, arrondie à l'ariary le plus proche (0,5 vers le haut).
+Remboursement = max(0, versé − pénalité). Reste dû = max(0, pénalité − versé).
 
 ## Réponses aux questions
 
