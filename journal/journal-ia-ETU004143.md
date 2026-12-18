@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|---|
 | 1 | 13h30 | Claude | Écrire la validation des dates de R1 | Gardée | (indiquez ici ce que vous avez changé, sinon « aucune ») | 6 essais en ligne de commande avec `php -r`, tous conformes | `d137c3b` |
 | 2 | 13h55 | Claude (Anthropic) | Écrire le contrôle de durée (30 nuits) et d'adulte (R4) | Gardée | (vos modifications, sinon « aucune ») | 5 essais avec `php -r`, dont la limite exacte de 30 nuits | `<d752174>` |
-
+| 3 | 14h10 | Claude (Anthropic) | Écrire le contrôle de capacité de R3 avec arrondi supérieur en entiers | Gardée | (vos modifications, sinon « aucune ») | 6 essais avec `php -r`, dont les cas de l'énoncé (2/1, 2/4, 2/5) | `<0a5daa5>` |
 
 | 3 | 15h05 | Assistant X, modèle Y | Seuils d'annulation en haute saison | Modifiée | Seuil de 14 jours mal placé : refait avec ma table de décision | Annulations du 28 juillet et du 7 août 2027 | `2a6b9c0` |
 
