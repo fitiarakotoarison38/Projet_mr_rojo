@@ -211,6 +211,7 @@ Flight::route('POST /devis', function (): void {
         'detail' => [],
         'reservable' => false,
     ];
+    $db = Base::ouvrir();
     if ($erreurs === []) {
         $preparation = preparerReservation($db, $saisie, $jour);
         if ($preparation['erreurs'] !== []) {
