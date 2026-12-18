@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -53,7 +54,35 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn () => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
+Flight::route('POST /devis', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+
+    // Capacité du bungalow demandé (un numéro inexistant est refusé)
+    $st = Base::ouvrir()->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    $st->execute([$saisie['id_bungalow']]);
+    $capacite = $st->fetchColumn();
+
+    if ($capacite === false) {
+        $erreurs = ["Ce bungalow n'existe pas."];
+    } else {
+        $erreurs = Validation::verifier(
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $saisie['adultes'],
+            $saisie['enfants'],
+            (int) $capacite,
+            $jour
+        );
+        // La Personne B ajoutera ici le contrôle de disponibilité (R2).
+    }
+
+    page([
+        'saisie' => $saisie,
+        'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => $erreurs === []],
+        'message' => $erreurs === [] ? ['type' => 'ok', 'texte' => 'Demande acceptable.'] : null,
+    ]);
+});
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 

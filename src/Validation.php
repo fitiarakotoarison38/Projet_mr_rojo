@@ -70,4 +70,32 @@ final class Validation
         }
         return [];
     }
+    /**
+     * Enchaîne les contrôles de la demande (R1, R4, R3) et retourne la liste des refus.
+     * - date du jour de simulation invalide : seul ce refus ;
+     * - date invalide ou incohérente (R1) : seuls les refus de dates, on s'arrête là ;
+     * - sinon : refus de durée, d'adulte et de capacité, cumulables (énoncé 2.4).
+    */
+    public static function verifier(
+        string $arrivee,
+        string $depart,
+        int $adultes,
+        int $enfants,
+        int $capaciteBungalow,
+        string $aujourdhui
+    ): array {
+        if (Dates::lire($aujourdhui) === null) {
+            return ["La date du jour (simulation) n'est pas une date valide."];
+        }
+
+        $erreurs = self::dates($arrivee, $depart, $aujourdhui);
+        if ($erreurs !== []) {
+            return $erreurs;
+        }
+
+        return array_merge(
+            self::dureeEtAdultes($arrivee, $depart, $adultes),
+            self::capacite($adultes, $enfants, $capaciteBungalow)
+        );
+    }
 }
