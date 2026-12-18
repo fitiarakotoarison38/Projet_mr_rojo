@@ -12,6 +12,8 @@
 | 2 | 13h55 | Claude (Anthropic) | Écrire le contrôle de durée (30 nuits) et d'adulte (R4) | Gardée | (vos modifications, sinon « aucune ») | 5 essais avec `php -r`, dont la limite exacte de 30 nuits | `<d752174>` |
 | 3 | 14h10 | Claude (Anthropic) | Écrire le contrôle de capacité de R3 avec arrondi supérieur en entiers | Gardée | (vos modifications, sinon « aucune ») | 6 essais avec `php -r`, dont les cas de l'énoncé (2/1, 2/4, 2/5) | `<0a5daa5>` |
 | 4 | 14h25 | Claude (Anthropic) | Écrire la route `POST /devis` et la méthode `Validation::verifier` | Gardée | (vos modifications, sinon « aucune ») | 9 essais avec `curl` + essai dans le navigateur | `<dd47e59>` |
+| 5 | 14h55 | Claude (Anthropic) | Plan du niveau 2 et code de la saison d'une nuit (R5) | Gardée | (vos modifications, sinon « aucune ») | 15 dates aux bornes avec `php -r`, toutes OK | `<eb9ddb3>` |
+| 6 | 15h15 | Claude (Anthropic) | Écrire le prix d'une nuit (week-end, saison, arrondi entier) et le prix des nuits d'un séjour | Gardée | (vos modifications, sinon « aucune ») | 11 essais avec `php -r`, dont les cas d'arrondi et les sous-totaux de l'énoncé | `<184667b >` |
 
 ## Bilan personnel
 
