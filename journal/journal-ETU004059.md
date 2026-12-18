@@ -20,7 +20,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 13h04 | 1 | Disponibilité (R2) | `ed3a784` |   | |
 | 2 | 18/12 13h38 | 2 | Tarification (R8) | `e55fae7` | | |
-| 3 | 18/12 14h09 | 2 | Remise de fidélité (R9) | | | |
+| 3 | 18/12 14h09 | 2 | Remise de fidélité (R9) | `afcddbb` | | |
+| 4 | 18/12 14h24 | 2 | Les remises ne se cumulent pas : on applique la plus forte R(10) |  | | |
 
 ## Relectures croisées
 

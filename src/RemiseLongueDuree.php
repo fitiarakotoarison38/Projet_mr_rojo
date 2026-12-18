@@ -20,7 +20,7 @@ final class RemiseLongueDuree
 
         return [
             'pourcentage' => $pourcentage,
-            'montant' => intdiv($sousTotal * $pourcentage + 50, 100),
+            'montant' => Remises::montant($sousTotal, $pourcentage),
         ];
     }
 }
