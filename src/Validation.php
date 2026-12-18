@@ -38,4 +38,22 @@ final class Validation
         }
         return $erreurs;
     }
+        /**
+     * R4 : le séjour dure 30 nuits au plus, et il y a au moins un adulte.
+     * À appeler seulement si les dates sont valides (R1 déjà contrôlée).
+     * Les deux refus peuvent s'afficher ensemble.
+     */
+    public static function dureeEtAdultes(string $arrivee, string $depart, int $adultes): array
+    {
+        $erreurs = [];
+
+        // Nombre de nuits = écart en jours entre l'arrivée et le départ
+        if (Dates::ecartJours($arrivee, $depart) > 30) {
+            $erreurs[] = "Un séjour dure 30 nuits au plus.";
+        }
+        if ($adultes < 1) {
+            $erreurs[] = "Il faut au moins un adulte.";
+        }
+        return $erreurs;
+    }
 }
