@@ -16,7 +16,8 @@
 | 6 | 18/12 15h30 | 2 | Prix d'une nuit : saison × week-end, arrondi en entiers (R6) | `<184667b>` | Vanille jeudi 4 février : 180 000 ; vendredi 5 février : 216 000 ; vendredi 16 juillet : 324 000 ; exemples A (612 000) et B (1 332 000) | Calcul en entiers avec `intdiv(... + 5000, 10000)`, plus de `float`|
 | 7 | 18/12 15h50 | 2 | Séjour minimal : 5 nuits à Noël, 3 en haute saison, sinon 1 (R7) | `<3594980  >` | 24 → 27 décembre : 5 ; 14 → 16 juillet : 3 ; 20 → 23 décembre : 3 ; 22 → 28 décembre : 5 ; 23 → 24 décembre : 3 ; exemple H : 5 | La boucle ne s'arrête pas à la première nuit de haute saison : une nuit de Noël peut suivre |
 | 8 | 18/12 16h10 | 2 | Branchement du séjour minimal dans `POST /devis` (R7) | `<aab9ef7>` | 24 → 27 décembre : refus (5 nuits) ; 14 → 16 juillet : refus (3 nuits) ; 20 → 23 décembre : accepté ; exemple H : accepté ; capacité refusée seule ; essais `curl` et navigateur | R7 n'est contrôlé que si R1, R3 et R4 sont respectées (énoncé 2.4) |
-
+| 9 | 18/12 16h35 | 3 | Table de décision de l'annulation dans `NOTES.md` | `<e09b2ad>` | Limites de chaque palier relues à la main, hors haute saison et en haute saison | Seuils doublés en haute saison : 28, 14, 4 jours |
+| 10 | 18/12 17h00 | 3 | Calcul de la pénalité, du remboursement et du reste dû (R13, R14) | `<ad03549>` | Exemples de l'énoncé (Rakoto 3 cas, haute saison 4 cas), 14 limites de paliers, arrondi 301,5 → 302 | Seule la nuit d'arrivée décide de la saison ; arrivée dépassée = 100 % |
 ## Relectures croisées
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |

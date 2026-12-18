@@ -16,6 +16,8 @@
 | 6 | 15h15 | Claude | Écrire le prix d'une nuit (week-end, saison, arrondi entier) et le prix des nuits d'un séjour | Gardée | (vos modifications, sinon « aucune ») | 11 essais avec `php -r`, dont les cas d'arrondi et les sous-totaux de l'énoncé | `<184667b >` |
 | 7 | 15h30 | Claude| Écrire le séjour minimal de R7 (Noël 5 nuits, haute saison 3 nuits, sinon 1) | Gardée | (vos modifications, sinon « aucune ») | 13 essais avec `php -r`, dont les trois cas de l'énoncé et le cas 22 → 28 décembre | `<3594980>` |
 | 8 | 15h45 | Claude (Anthropic) | Brancher le contrôle du séjour minimal dans la route `POST /devis` | Gardée | (vos modifications, sinon « aucune ») | 7 essais `curl` + essai dans le navigateur, et rejeu des essais du niveau 1 | `<aab9ef7>` |
+| 9 | 16h20 | Claude (Anthropic) | Table de décision de l'annulation (R13, R14) | Gardée | (vos modifications, sinon « aucune ») | Comparée à l'énoncé ligne par ligne | `<e09b2ad>` |
+| 10 | 16h30 | Claude (Anthropic) | Écrire le calcul de la pénalité, du remboursement et du reste dû | Gardée | (vos modifications, sinon « aucune ») | 25 essais avec `php -r`, dont les exemples de l'énoncé et les limites de paliers | `<ad03549>` |
 ## Bilan personnel
 
 1. L'IA a proposé `<=` pour le chevauchement. Je l'ai repéré avec le tableau fait à la main avant de coder : le cas « 10 → 14 et 14 → 16 » devait donner « pas de chevauchement ».
