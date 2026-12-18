@@ -57,5 +57,23 @@ final class Tarif
             }
         }
         return false;
-    }   
+    }
+    /**
+     * R7 : nombre minimal de nuits exigé pour ce séjour.
+    */
+    public static function sejourMinimal(string $arrivee, string $depart): int
+    {
+        $minimum = 1;
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $md = substr($nuit, 5); // « MM-JJ »
+            // Période de fin d'année qui traverse le 1er janvier : « ou », comme pour R5
+            if ($md >= '12-24' || $md <= '01-01') {
+                return 5; // l'exigence la plus forte : inutile de continuer
+            }
+            if (self::saison($nuit) === 150) {
+                $minimum = 3; // on continue : une nuit de Noël peut suivre
+            }
+        }
+        return $minimum;
+    }
 }
