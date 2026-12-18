@@ -9,8 +9,9 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 13h40 | 1 | Validation des dates (R1) | `d137c3b` | 30 février, `2027-2-5`, départ = arrivée, arrivée dans le passé : refus ; arrivée le jour même et séjour normal : accepté | Seule la date invalide s'affiche ; les autres refus de R1 restent cumulables |
+| 2 | 18/12 14h05 | 1 | Contrôle de la durée (30 nuits au plus) et d'un adulte au moins (R4) | `d752174` | 31 nuits : refus ; 30 nuits : accepté ; 0 adulte : refus ; 31 nuits + 0 adulte : deux refus | Exactement 30 nuits est accepté (`> 30`) ; le jour du départ n'est pas une nuit |
 
-| 2 | 18/12 11h40 | 1 | Contrôle de capacité et d'adulte (R3, R4) | `c05a7b1` | Vanille 2 / 5 enfants : refus | Arrondi supérieur oublié au premier essai |
+
 | 3 | 18/12 12h05 | 1 | Route `POST /devis`, affichage des refus | `2a6b9c0` | 15 essais du niveau 1 | Tous réussis sauf la date invalide, testée avec `curl` |
 | 4 | 18/12 12h20 | 2 | Saison de chaque nuit (R5) | `e90d41b` | 1er mai, 14 juillet, 15 décembre | Haute saison de fin d'année : `ou`, pas `et` |
 | 5 | 18/12 12h50 | 2 | Prix d'une nuit, week-end, arrondi entier (R6) | `18f7a5d` | Vanille vendredi 5 février : 216 000 | Calcul en entiers, plus de `float` |
