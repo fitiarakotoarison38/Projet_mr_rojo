@@ -1,6 +1,6 @@
 # Journal de bord individuel
 
-**Nom et prénom :** RAKOTOARISON Mino Fita Sylvanoh
+**Nom et prénom :** RAKOTOARISON Mino Fiita Sylvanoh
 **Numéro étudiant :** ETU004059
 **Binôme avec :** RAZAFINDRAKOTO Aristide (ETU004143)
 
