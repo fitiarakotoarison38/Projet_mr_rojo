@@ -13,6 +13,8 @@ use Bungalows\Remises;
 use Bungalows\ReservationSecurisee;
 use Bungalows\Saison;
 use Bungalows\TaxeSejour;
+use Bungalows\Validation;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -153,7 +155,6 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
-
 Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
@@ -219,6 +220,32 @@ Flight::route('POST /devis', function (): void {
         } else {
             $resultat = $preparation['resultat'];
         }
+
+// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
+Flight::route('POST /devis', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+
+    // Capacité du bungalow demandé (un numéro inexistant est refusé)
+    $st = Base::ouvrir()->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    $st->execute([$saisie['id_bungalow']]);
+    $capacite = $st->fetchColumn();
+
+    if ($capacite === false) {
+        $erreurs = ["Ce bungalow n'existe pas."];
+    } else {
+        $erreurs = Validation::verifier(
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $saisie['adultes'],
+            $saisie['enfants'],
+            (int) $capacite,
+            $jour
+        );
+        if ($erreurs === []) {
+            $erreurs = Validation::sejourMinimal($saisie['arrivee'], $saisie['depart']);
+        }
+        // La Personne B ajoutera ici le contrôle de disponibilité (R2).
     }
 
     page([
@@ -260,7 +287,26 @@ Flight::route('POST /reserver', function (): void {
         ]);
     }
 });
+        'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => $erreurs === []],
+        'message' => $erreurs === [] ? ['type' => 'ok', 'texte' => 'Demande acceptable.'] : null,
+    ]);
+});
+Flight::route('POST /annuler/@id', function ($id) {
+    $res = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
 
+    if ($res['erreurs'] !== []) {
+        page(['message' => ['type' => 'erreur', 'texte' => implode(' ', $res['erreurs'])]]);
+        return;
+    }
+
+    $c = $res['calcul'];
+    page(['message' => ['type' => 'ok', 'texte' => sprintf(
+        'Réservation n° %d annulée. Pénalité : %d Ar (%d %%), remboursement : %d Ar, reste dû : %d Ar.',
+        (int) $id, $c['penalite'], $c['pourcentage'], $c['remboursement'], $c['reste_du']
+    )]]);
+});
+
+//   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();
