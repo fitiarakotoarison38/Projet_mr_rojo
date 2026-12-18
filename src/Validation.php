@@ -38,11 +38,11 @@ final class Validation
         }
         return $erreurs;
     }
-        /**
+    /**
      * R4 : le séjour dure 30 nuits au plus, et il y a au moins un adulte.
      * À appeler seulement si les dates sont valides (R1 déjà contrôlée).
      * Les deux refus peuvent s'afficher ensemble.
-     */
+    */
     public static function dureeEtAdultes(string $arrivee, string $depart, int $adultes): array
     {
         $erreurs = [];
@@ -55,5 +55,19 @@ final class Validation
             $erreurs[] = "Il faut au moins un adulte.";
         }
         return $erreurs;
+    }
+    /**
+     * R3 : adultes + ⌈enfants / 2⌉ ne dépasse pas la capacité du bungalow.
+     * Deux enfants occupent une place ; un enfant seul en occupe une aussi (arrondi supérieur).
+     * Calcul en entiers : intdiv($enfants + 1, 2) est l'arrondi supérieur de $enfants / 2.
+     */
+    public static function capacite(int $adultes, int $enfants, int $capaciteBungalow): array
+    {
+        $places = $adultes + intdiv($enfants + 1, 2);
+
+        if ($places > $capaciteBungalow) {
+            return ["Capacité dépassée : $places places nécessaires pour un bungalow de $capaciteBungalow places."];
+        }
+        return [];
     }
 }
