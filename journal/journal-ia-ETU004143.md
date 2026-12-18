@@ -9,12 +9,12 @@
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 1 | 13h30 | Claude | Écrire la validation des dates de R1 | Gardée | (indiquez ici ce que vous avez changé, sinon « aucune ») | 6 essais en ligne de commande avec `php -r`, tous conformes | `d137c3b` |
-| 2 | 13h55 | Claude (Anthropic) | Écrire le contrôle de durée (30 nuits) et d'adulte (R4) | Gardée | (vos modifications, sinon « aucune ») | 5 essais avec `php -r`, dont la limite exacte de 30 nuits | `<d752174>` |
+| 2 | 13h55 | Claude | Écrire le contrôle de durée (30 nuits) et d'adulte (R4) | Gardée | (vos modifications, sinon « aucune ») | 5 essais avec `php -r`, dont la limite exacte de 30 nuits | `<d752174>` |
 | 3 | 14h10 | Claude (Anthropic) | Écrire le contrôle de capacité de R3 avec arrondi supérieur en entiers | Gardée | (vos modifications, sinon « aucune ») | 6 essais avec `php -r`, dont les cas de l'énoncé (2/1, 2/4, 2/5) | `<0a5daa5>` |
-| 4 | 14h25 | Claude (Anthropic) | Écrire la route `POST /devis` et la méthode `Validation::verifier` | Gardée | (vos modifications, sinon « aucune ») | 9 essais avec `curl` + essai dans le navigateur | `<dd47e59>` |
+| 4 | 14h25 | Claude | Écrire la route `POST /devis` et la méthode `Validation::verifier` | Gardée | (vos modifications, sinon « aucune ») | 9 essais avec `curl` + essai dans le navigateur | `<dd47e59>` |
 | 5 | 14h55 | Claude (Anthropic) | Plan du niveau 2 et code de la saison d'une nuit (R5) | Gardée | (vos modifications, sinon « aucune ») | 15 dates aux bornes avec `php -r`, toutes OK | `<eb9ddb3>` |
-| 6 | 15h15 | Claude (Anthropic) | Écrire le prix d'une nuit (week-end, saison, arrondi entier) et le prix des nuits d'un séjour | Gardée | (vos modifications, sinon « aucune ») | 11 essais avec `php -r`, dont les cas d'arrondi et les sous-totaux de l'énoncé | `<184667b >` |
-
+| 6 | 15h15 | Claude | Écrire le prix d'une nuit (week-end, saison, arrondi entier) et le prix des nuits d'un séjour | Gardée | (vos modifications, sinon « aucune ») | 11 essais avec `php -r`, dont les cas d'arrondi et les sous-totaux de l'énoncé | `<184667b >` |
+| 7 | 15h30 | Claude| Écrire le séjour minimal de R7 (Noël 5 nuits, haute saison 3 nuits, sinon 1) | Gardée | (vos modifications, sinon « aucune ») | 13 essais avec `php -r`, dont les trois cas de l'énoncé et le cas 22 → 28 décembre | `<3594980>` |
 ## Bilan personnel
 
 1. L'IA a proposé `<=` pour le chevauchement. Je l'ai repéré avec le tableau fait à la main avant de coder : le cas « 10 → 14 et 14 → 16 » devait donner « pas de chevauchement ».

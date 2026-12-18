@@ -14,6 +14,7 @@
 | 4 | 18/12 14h50 | 1 | Route `POST /devis` : branchement des contrôles R1, R3, R4 et affichage des refus | `<dd47e59>` | 9 essais avec `curl` (capacité, adulte, date invalide, départ = arrivée, 31 nuits, arrivée passée, bungalow inexistant, cas accepté) | Les refus de dates s'affichent seuls ; durée, adulte et capacité se cumulent |
 | 5 | 18/12 15h10 | 2 | Saison de chaque nuit (R5) | `<eb9ddb3>` | 15 dates aux bornes : 30 avril, 1er mai, 14 et 15 juillet, 15 et 16 septembre, 30 novembre, 1er et 14 décembre, 15 et 31 décembre, 1er et 5 et 6 janvier | Haute saison de fin d'année : `ou` et non `et`, car elle traverse le 1er janvier |
 | 6 | 18/12 15h30 | 2 | Prix d'une nuit : saison × week-end, arrondi en entiers (R6) | `<184667b>` | Vanille jeudi 4 février : 180 000 ; vendredi 5 février : 216 000 ; vendredi 16 juillet : 324 000 ; exemples A (612 000) et B (1 332 000) | Calcul en entiers avec `intdiv(... + 5000, 10000)`, plus de `float`|
+| 7 | 18/12 15h50 | 2 | Séjour minimal : 5 nuits à Noël, 3 en haute saison, sinon 1 (R7) | `<3594980  >` | 24 → 27 décembre : 5 ; 14 → 16 juillet : 3 ; 20 → 23 décembre : 3 ; 22 → 28 décembre : 5 ; 23 → 24 décembre : 3 ; exemple H : 5 | La boucle ne s'arrête pas à la première nuit de haute saison : une nuit de Noël peut suivre |
 
 ## Relectures croisées
 
