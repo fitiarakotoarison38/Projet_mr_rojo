@@ -20,7 +20,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
 | R7 | Séjour du 23 au 24 décembre : le départ le 24 n'est pas une nuit | La nuit du 24 n'est pas comptée : minimum 3 nuits (haute saison), pas 5 | Essais `php -r` : 23 → 24 décembre donne 3, 24 → 25 décembre donne 5 |
-| 1 | | | | |
+| R13 | Annulation la veille du départ (13 janvier), puis le jour du départ (14 janvier) | La veille : acceptée, pénalité 100 % (arrivée dépassée). Le jour du départ : refusée (séjour terminé) | Essais `curl` : 13 janvier accepté, 14 et 20 janvier refusés |
 
 ## Table de décision de l'annulation
 

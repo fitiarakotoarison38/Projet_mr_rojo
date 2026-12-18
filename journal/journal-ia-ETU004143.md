@@ -18,6 +18,7 @@
 | 8 | 15h45 | Claude (Anthropic) | Brancher le contrôle du séjour minimal dans la route `POST /devis` | Gardée | (vos modifications, sinon « aucune ») | 7 essais `curl` + essai dans le navigateur, et rejeu des essais du niveau 1 | `<aab9ef7>` |
 | 9 | 16h20 | Claude (Anthropic) | Table de décision de l'annulation (R13, R14) | Gardée | (vos modifications, sinon « aucune ») | Comparée à l'énoncé ligne par ligne | `<e09b2ad>` |
 | 10 | 16h30 | Claude (Anthropic) | Écrire le calcul de la pénalité, du remboursement et du reste dû | Gardée | (vos modifications, sinon « aucune ») | 25 essais avec `php -r`, dont les exemples de l'énoncé et les limites de paliers | `<ad03549>` |
+| 11 | 17h00 | Claude (Anthropic) | Écrire l'annulation en suppression logique et la route `POST /annuler/@id` | Gardée | (vos modifications, sinon « aucune ») | Essais `curl` sur les 7 cas de l'énoncé et les refus, essai dans le navigateur | `<e579aab>` |
 ## Bilan personnel
 
 1. L'IA a proposé `<=` pour le chevauchement. Je l'ai repéré avec le tableau fait à la main avant de coder : le cas « 10 → 14 et 14 → 16 » devait donner « pas de chevauchement ».

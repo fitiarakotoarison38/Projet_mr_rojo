@@ -18,6 +18,7 @@
 | 8 | 18/12 16h10 | 2 | Branchement du séjour minimal dans `POST /devis` (R7) | `<aab9ef7>` | 24 → 27 décembre : refus (5 nuits) ; 14 → 16 juillet : refus (3 nuits) ; 20 → 23 décembre : accepté ; exemple H : accepté ; capacité refusée seule ; essais `curl` et navigateur | R7 n'est contrôlé que si R1, R3 et R4 sont respectées (énoncé 2.4) |
 | 9 | 18/12 16h35 | 3 | Table de décision de l'annulation dans `NOTES.md` | `<e09b2ad>` | Limites de chaque palier relues à la main, hors haute saison et en haute saison | Seuils doublés en haute saison : 28, 14, 4 jours |
 | 10 | 18/12 17h00 | 3 | Calcul de la pénalité, du remboursement et du reste dû (R13, R14) | `<ad03549>` | Exemples de l'énoncé (Rakoto 3 cas, haute saison 4 cas), 14 limites de paliers, arrondi 301,5 → 302 | Seule la nuit d'arrivée décide de la saison ; arrivée dépassée = 100 % |
+| 11 | 18/12 17h30 | 3 | Route `POST /annuler/@id` : refus et suppression logique (R13, R14) | `<e579aab>` | Rakoto : 0 / 136800 / 319200 Ar ; haute saison : 0 / 1020600 / 1020600 / 1458000 Ar ; refus : inconnue, déjà annulée, jour du départ, après le départ, date invalide ; essais `curl` et navigateur | Annulation la veille du départ acceptée à 100 % ; le reste dû n'est pas stocké (pas de colonne) |
 ## Relectures croisées
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
