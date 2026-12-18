@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAKOTOARISON Mino Fiita Sylvanoh
+**Numéro étudiant :** ETU004059
+**Binôme avec :** RAZAFINDRAKOTO Aristide (ETU004143)
 
 ## Mode d'emploi
 
@@ -17,13 +17,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 13h04 | 1 | Disponibilité (R2) | `ed3a784` |   | |
-| 2 | 18/12 13h38 | 2 | Tarification (R8) | `e55fae7` | | |
-| 3 | 18/12 14h09 | 2 | Remise de fidélité (R9) | `afcddbb` | | |
-| 4 | 18/12 14h24 | 2 | Les remises ne se cumulent pas : on applique la plus forte R(10) | `ec145ba` | | |
-| 5 | 18/12 14h31 | 2 | Taxe de séjour (R11) | `4c8b8ae` | 2 adultes : 3 nuits = 12 000 Ar; 7 et 14 nuits = 28 000 Ar | Classe de calcul ajoutée; hash à compléter après commit |
-| 6 | 18/12 14h38 | 2 | Acompte (R12) | | 3 jours avant : net entier; 7 jours avant : 30 % arrondi au millier; acompte plafonné au net | Classe de calcul ajoutée; hash à compléter après commit |
+| 1 | 18/12 13h19 | 1 | Disponibilité (R2) | `d144903` | À renseigner | Ajout de la classe de disponibilité et de son contrôle SQL |
+| 2 | 18/12 13h45 | 2 | Remise de longue durée (R8) | `e55fae7` | À renseigner | Classe de calcul ajoutée |
+| 3 | 18/12 14h14 | 2 | Remise de fidélité (R9) | `afcddbb` | À renseigner | Calcul selon les séjours terminés du client |
+| 4 | 18/12 14h28 | 2 | Choix de la remise la plus forte (R10) | `ec145ba` | À renseigner | Les remises ne se cumulent pas |
+| 5 | 18/12 14h36 | 2 | Taxe de séjour (R11) | `4c8b8ae` | 2 adultes : 3 nuits = 12 000 Ar; 7 et 14 nuits = 28 000 Ar | Classe de calcul ajoutée |
+| 6 | 18/12 14h40 | 2 | Acompte (R12) | `a8f0825` | 3 jours avant : net entier; 7 jours avant : 30 % arrondi au millier; acompte plafonné au net | Classe de calcul ajoutée |
+| 7 | 18/12 15h29 | 3 | Route de réservation sûre (R15) |  | À vérifier | La route recalcule le devis; `BEGIN IMMEDIATE`, vérification de disponibilité et insertion sont réunis dans la transaction |
 
 ## Relectures croisées
 
