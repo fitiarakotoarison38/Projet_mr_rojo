@@ -21,7 +21,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 13h04 | 1 | Disponibilité (R2) | `ed3a784` |   | |
 | 2 | 18/12 13h38 | 2 | Tarification (R8) | `e55fae7` | | |
 | 3 | 18/12 14h09 | 2 | Remise de fidélité (R9) | `afcddbb` | | |
-| 4 | 18/12 14h24 | 2 | Les remises ne se cumulent pas : on applique la plus forte R(10) |  | | |
+| 4 | 18/12 14h24 | 2 | Les remises ne se cumulent pas : on applique la plus forte R(10) | `ec145ba` | | |
+| 5 | 18/12 14h31 | 2 | Taxe de séjour (R11) |  | 2 adultes : 3 nuits = 12 000 Ar; 7 et 14 nuits = 28 000 Ar | Classe de calcul ajoutée; hash à compléter après commit |
 
 ## Relectures croisées
 
