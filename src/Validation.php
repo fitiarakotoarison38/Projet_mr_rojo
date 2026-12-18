@@ -1,0 +1,41 @@
+<?php
+declare(strict_types=1);
+
+namespace Bungalows;
+
+/**
+ * Contrôles de la demande de séjour (règles R1, R3, R4).
+ * Chaque méthode retourne une liste de textes de refus (liste vide = rien à refuser).
+ */
+final class Validation
+{
+    /**
+     * R1 : les dates sont de vraies dates AAAA-MM-JJ, l'arrivée n'est pas dans le passé,
+     * le départ est strictement après l'arrivée.
+     * La date du jour est un paramètre (jamais de date() ici).
+     */
+    public static function dates(string $arrivee, string $depart, string $aujourdhui): array
+    {
+        $erreurs = [];
+
+        // 1) Dates invalides : seul ce refus doit s'afficher (énoncé 2.4)
+        if (Dates::lire($arrivee) === null) {
+            $erreurs[] = "La date d'arrivée n'est pas une date valide (format AAAA-MM-JJ).";
+        }
+        if (Dates::lire($depart) === null) {
+            $erreurs[] = "La date de départ n'est pas une date valide (format AAAA-MM-JJ).";
+        }
+        if ($erreurs !== []) {
+            return $erreurs;
+        }
+
+        // 2) Les dates sont valides : on peut les comparer comme des textes
+        if ($arrivee < $aujourdhui) {
+            $erreurs[] = "L'arrivée ne peut pas être dans le passé.";
+        }
+        if ($depart <= $arrivee) {
+            $erreurs[] = "Le départ doit être strictement après l'arrivée.";
+        }
+        return $erreurs;
+    }
+}
